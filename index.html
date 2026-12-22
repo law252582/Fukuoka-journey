@@ -43,10 +43,37 @@ b{font-weight:700}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:22px;background:var(--acc);color:var(--on);border:1.5px solid var(--acc);text-decoration:none;font-weight:700;font-size:14px;line-height:1.35}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:22px;background:var(--acc);color:var(--on);border:1.5px solid var(--acc);text-decoration:none;font-family:inherit;font-weight:700;font-size:14px;line-height:1.35;cursor:pointer}
 .btn svg{width:16px;height:16px;flex:none}
 .btn.pin{background:transparent;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .btn:hover{background:color-mix(in srgb,var(--acc) 85%,var(--ink));color:var(--on)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px 4px 10px;border-radius:12px;background:color-mix(in srgb,var(--acc) 11%,var(--bg));color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.chip svg{width:15px;height:15px;flex:none;color:var(--acc)}
+.chip:hover{background:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+.btns details{flex-basis:100%}
+.btns summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--acc);font-weight:700;font-size:14px;list-style:none}
+.btns summary::-webkit-details-marker{display:none}
+.btns summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.btns [open] summary::after{transform:translateY(2px) rotate(225deg)}
+.btns details .chips{padding-top:4px}
+.trip .hc-open{display:flex;margin-top:12px}
+.dhead .hc-open{display:none}
+
+/* ---------- 給司機看的飯店卡 ---------- */
+#hotel{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#111;color-scheme:light}
+#hotel[open]{display:flex;flex-direction:column}
+.hc{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,4.5vh,44px);width:min(100%,900px);margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 24px 24px;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-weight:700;word-break:keep-all}
+.hc .ask{font-size:clamp(18px,min(6vw,5vh),34px);line-height:1.5}
+.hc .name{font-size:clamp(42px,min(14.5vw,13vh),84px);font-weight:900;line-height:1.18}
+.hc .addr{font-size:clamp(24px,min(8.4vw,7vh),48px);line-height:1.4}
+.hc .addr b{font-size:1.35em;font-weight:900;white-space:nowrap}
+@media(orientation:landscape) and (max-height:480px){.hc{padding-block:14px 0}.hc .ask br,.hc .addr br:last-of-type{display:none}}
+.hc-foot{position:sticky;bottom:0;display:flex;gap:12px;width:min(100%,900px);margin:0 auto;padding:12px 24px calc(16px + env(safe-area-inset-bottom));background:#fff}
+.hc-foot>*{flex:1;display:grid;place-items:center;min-height:54px;border-radius:27px;border:2px solid #b52a50;background:#fff;color:#b52a50;font-family:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.hc-foot .hc-close{background:#b52a50;color:#fff}
+body:has(#hotel[open]){overflow:hidden}
 
 /* ---------- 封面 ---------- */
 .hero{position:relative;height:clamp(560px,82vh,720px);overflow:hidden;isolation:isolate;background:linear-gradient(light-dark(#ffb9cd,#3a1830),light-dark(#ffe6cf,#7d3f4c) 78%)}
@@ -205,6 +232,8 @@ nav .short{display:none}
  .tabs nav a.on{font-weight:900}
  .tabs nav .full{display:none}.tabs nav .short{display:inline}
  .tabs.home .chk{margin-top:24px;padding-top:32px}
+ .tabs .dhead .hc-open{display:inline-flex;margin-top:12px;background:var(--card)}
+ .tabs .dhead .wrap{padding-bottom:176px}.tabs .dhead .scene{width:min(100%,300px)}
  .tabs .hero{height:348px}
  .tabs .hero .title{padding-top:40px}
  .tabs .hero h1{font-size:min(14vw,76px);white-space:nowrap}.tabs .hero h1 span{display:inline-block}
@@ -258,7 +287,7 @@ nav .short{display:none}
 <div class="wrap trip">
  <div><span>去程｜台灣虎航 IT240</span><div class="leg"><div><b>06:45</b>台北</div><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg><i></i><div><b>10:00</b>福岡</div></div></div>
  <div><span>回程｜台灣虎航 IT721</span><div class="leg"><div><b>17:55</b>福岡</div><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg><i></i><div><b>19:40</b>台北</div></div></div>
- <div><span>住宿｜博多區堅粕 4-26-22</span><p class="inn" lang="ja">トマリエホテル福岡</p><a href="https://www.google.com/maps/search/?api=1&query=4+Chome-26-22+Katakasu,+Hakata+Ward,+Fukuoka,+812-0043">在地圖上打開飯店</a></div>
+ <div><span>住宿｜博多區堅粕 4-26-22</span><p class="inn" lang="ja">トマリエホテル福岡</p><a href="https://www.google.com/maps/search/?api=1&query=4+Chome-26-22+Katakasu,+Hakata+Ward,+Fukuoka,+812-0043">在地圖上打開飯店</a><button type="button" class="btn hc-open">給司機看飯店卡</button></div>
 </div>
 
 <nav aria-label="行程導覽"><div class="scroll">
@@ -300,6 +329,16 @@ nav .short{display:none}
 </div></section>
 
 <main id="days"></main>
+
+<!-- 給司機看的飯店卡：固定白底黑字，方便在車上辨識 -->
+<dialog id="hotel" aria-label="給司機看的飯店卡">
+ <div class="hc" lang="ja">
+  <p class="ask">こちらのホテルまで<br>お願いします。</p>
+  <p class="name">トマリエ<wbr>ホテル<wbr>福岡</p>
+  <p class="addr">〒812-0043<br>福岡市<wbr>博多区<wbr>堅粕<br><b>4丁目26-22</b></p>
+ </div>
+ <div class="hc-foot"><a href="https://www.google.com/maps/search/?api=1&query=4+Chome-26-22+Katakasu,+Hakata+Ward,+Fukuoka,+812-0043" target="_blank" rel="noopener">打開地圖</a><button type="button" class="hc-close">關閉</button></div>
+</dialog>
 
 
 <!-- 圖示 -->
@@ -347,7 +386,7 @@ const days=[
   {k:'food',t:'11:30–13:00',h:'午餐｜うなぎ処 陶華堂',m:[['陶華堂','うなぎ処 陶華堂 天神']],p:['博多站搭地鐵空港線（往姪濱，3 站約 5 分鐘）到天神站，步行約 5 分鐘。週五午餐營業至 15:00。'],tip:'若航班延誤或通關排隊，趕不上午餐營業時間，就改吃天神站周邊不用久等的店。',l:[['博多站 → 陶華堂路線','hkt2eel']]},
   {k:'bag',t:'13:00–17:15',h:'天神商圈逛街',m:[['福岡 PARCO','福岡パルコ'],['天神地下街','天神地下街'],['mina 天神','ミーナ天神']],p:['全程步行：福岡 PARCO（吉依卡哇）→ 天神地下街 → mina 天神（UNIQLO、GU、3COINS）。','順便買好隔天一日遊的早餐或零食。']},
   {k:'food',t:'17:30–19:30',h:'晚餐｜黒豚とんかつ くろまつ',p:['大名 2-1-38（LIBREMENT FUKUOKA 1 樓），從天神步行約 10 分鐘。晚上 17:00 開始營業，每人約 2,000–3,000 日圓。','評論說會排隊，建議 17:30 前到；吃完還有時間在大名、天神再逛一下。'],tip:'只收現金，記得帶夠日圓。出發前再確認週五的營業時間。',l:[['黑豚豬排店','kuro']]},
-  {k:'bus',t:'21:00',h:'天神 → 博多站 → 飯店',p:['天神站搭地鐵空港線回博多站取行李，再步行約 10 分鐘（700 公尺）到飯店；大件行李可改搭計程車約 3–5 分鐘。'],l:[['博多站 → 飯店步行路線','hkt2hotel']]}
+  {k:'bus',t:'21:00',h:'天神 → 博多站 → 飯店',p:['天神站搭地鐵空港線回博多站取行李，再步行約 10 分鐘（700 公尺）到飯店；大件行李可改搭計程車約 3–5 分鐘。'],taxi:1,l:[['博多站 → 飯店步行路線','hkt2hotel']]}
  ]},
  {id:'day2',n:'2',date:'1/16 週六',title:'KKday 由布院・別府地獄一日遊',items:[
   {k:'bus',t:'07:45–08:00',h:'飯店 → 博多站筑紫口集合',m:[['博多站筑紫口集合點','博多駅 筑紫口']],p:['步行約 10 分鐘。方案要求提前 10 分鐘到。'],tip:'務必 07:50 前到場，逾時不候且不退費。'},
@@ -360,7 +399,7 @@ const days=[
   {k:'torii',t:'10:15–11:15',h:'寶滿宮 竈門神社',tip:'竈門神社門口不一定有計程車在等。上山時請司機等你們，或先問好叫車電話。',p:['營業 08:30–18:00。三人直接搭計程車上下山最省力：天滿宮上山約 4 分鐘（2.1 公里），參拜完下山到太宰府站約 6 分鐘（3.1 公里）。'],l:[['天滿宮 → 竈門神社','dzf2kmd'],['竈門神社 → 太宰府站','kmd2sta']]},
   {k:'bus',t:'11:20–12:25',h:'太宰府站 → 西鐵柳川站',p:['約 1 小時：西鐵太宰府線到西鐵二日市（2 站）→ 轉西鐵天神大牟田線往柳川（9 站）→ 西鐵柳川站出站後，到遊船洽詢中心等接駁車去松月乘船場。'],l:[['太宰府站 → 柳川路線','sta2ygw'],['松月乘船場','shogetsu']]},
   {k:'boat',t:'12:30–16:00',h:'先搭暖桌船，下船再吃鰻魚',tip:'下船後才排鰻魚飯，週日常要排隊，可能 14:00 過後才吃得到，16:00 前要回到西鐵柳川站。',m:[['御花（遊船終點）','柳川藩主立花邸 御花']],p:['一到就先上船：1 月有放火鉢暖桌的「こたつ舟」，單程約 60–70 分鐘。','遊船是單程，終點在御花・沖端一帶，鰻魚蒸籠飯名店多在那裡，下船直接吃（週日可能要排隊）。吃完搭乘船公司的接駁巴士或計程車回西鐵柳川站。','各點營運時間（以當日公告為準）：'],hours:[['柳川觀光開發 松月乘船場','09:30–15:00'],['柳川市遊客服務中心','至 17:00']]},
-  {k:'bus',t:'16:00–17:15',h:'西鐵柳川站 → 博多站 → 飯店',p:['約 1 小時：西鐵天神大牟田線（往福岡天神，7 站）→ 藥院站轉地鐵七隈線（往博多，3 站）→ 博多站步行 10 分鐘或短程計程車回飯店放戰利品休息。'],l:[['柳川 → 博多站路線','ygw2hkt']]},
+  {k:'bus',t:'16:00–17:15',h:'西鐵柳川站 → 博多站 → 飯店',p:['約 1 小時：西鐵天神大牟田線（往福岡天神，7 站）→ 藥院站轉地鐵七隈線（往博多，3 站）→ 博多站步行 10 分鐘或短程計程車回飯店放戰利品休息。'],taxi:1,l:[['柳川 → 博多站路線','ygw2hkt']]},
   {k:'onsen',t:'17:30–19:30',h:'泡湯｜みなと温泉 波葉の湯',m:[['港溫泉 波葉之湯','みなと温泉 波葉の湯']],p:['在博多碼頭的 Bayside Place，天然溫泉露天風呂，搭完暖桌船剛好溫暖身體。','從飯店搭計程車約 10–15 分鐘（三人分攤）；或在博多站博多口搭 99 號巴士往博多ふ頭，約 20 分鐘到終點。','週末入湯約 1,250 日圓，加岩盤浴約 1,980 日圓。10:00–22:15 可入場。'],tip:'回到飯店只有約 15 分鐘就要出發，回程路上先想好要帶什麼。毛巾要另外付費，可以自備。'},
   {k:'food',t:'20:00–21:30',h:'晚餐｜燒肉上',p:['渡邊通 2-2-8 2 樓，週日 17:00–00:00，每人約 3,000–7,000 日圓。從溫泉搭計程車約 10–15 分鐘，或搭 90 號巴士到天神再走過去。','吃完在渡邊通站搭地鐵七隈線 2 站回博多站，再走回飯店。'],tip:'週日晚上三人用餐，建議先訂 20:00 的位子，泡完湯過去比較不趕。',l:[['燒肉上','yaki']]}
  ]},
@@ -388,17 +427,23 @@ const SCENE={
   <use href="#steam" transform="translate(116 66) scale(.8)"/><path d="M76 150h144q-4 46-40 58v6h-64v-6q-36-12-40-58Z" fill="#c03722"/><path d="M80 166h136l-3 9H83Z" fill="#fff" opacity=".85"/><ellipse cx="148" cy="150" rx="72" ry="15" fill="#fff"/><ellipse cx="148" cy="151" rx="63" ry="11" fill="#f3d9a4"/><ellipse cx="122" cy="149" rx="17" ry="7" fill="#e09a86"/><ellipse cx="170" cy="150" rx="13" ry="7" fill="#fff"/><ellipse cx="170" cy="150" rx="7" ry="4" fill="#f5a623"/><path d="M142 146h12M146 152h10M140 156h8" stroke="#5d9b4c" stroke-width="3" stroke-linecap="round"/><path d="M190 148 246 104M198 152 254 114" stroke="#7a4630" stroke-width="5" stroke-linecap="round"/>
   <rect x="292" y="136" width="60" height="74" rx="10" fill="#e88aa6"/><path d="M308 136v-24h28v24" fill="none" stroke="#7a3550" stroke-width="5"/><path d="M308 146v54M322 146v54M336 146v54" stroke="#cf5f82" stroke-width="4" stroke-linecap="round"/><g fill="#3f1d2d"><circle cx="304" cy="212" r="6"/><circle cx="340" cy="212" r="6"/></g>`};
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const btn=(url,label,pin)=>`<a class="btn${pin?' pin':''}" href="${url}" target="_blank" rel="noopener"${pin?` aria-label="地圖｜${label}"`:''}>${pin?ico('pin'):''}${label}</a>`;
+/* 每站一顆主按鈕，其餘收成小標籤；超過 3 個就摺疊 */
+const chip=([url,label,pin])=>`<a class="chip" href="${url}" target="_blank" rel="noopener"${pin?` aria-label="地圖｜${label}"`:''}>${pin?ico('pin'):''}${label}</a>`;
+const links=(l,m,taxi)=>{
+ const all=[...l.filter(a=>!PIN.has(a[1])).map(a=>[R[a[1]],a[0],0]),...l.filter(a=>PIN.has(a[1])).map(a=>[R[a[1]],a[0],1]),...m.map(a=>[M(a[1]),a[0],1])];
+ if(!all.length)return '';
+ const [main,...rest]=all,chips=`<div class="chips">${rest.map(chip).join('')}</div>`;
+ return `<div class="btns"><a class="btn" href="${main[0]}" target="_blank" rel="noopener"${main[2]?` aria-label="地圖｜${main[1]}"`:''}>${main[2]?ico('pin'):''}${main[1]}</a>${taxi?'<button type="button" class="btn pin hc-open">給司機看飯店卡</button>':''}${rest.length>3?`<details><summary>${rest.length} 個地點的地圖</summary>${chips}</details>`:rest.length?chips:''}</div>`};
 const el=document.getElementById('days');
 el.innerHTML=days.map(d=>`<section class="day" id="${d.id}">
  <div class="dhead"><svg class="ground" viewBox="0 0 1200 66" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q300-10 640 14T1200 8V66H0Z"/></svg>
- <div class="wrap"><div class="txt"><div class="num">Day ${d.n}<small>${d.date}</small></div><h2>${d.title.split('・').map((s,i,a)=>`<span>${s}${i<a.length-1?'・':''}</span>`).join('')}</h2></div>
+ <div class="wrap"><div class="txt"><div class="num">Day ${d.n}<small>${d.date}</small></div><h2>${d.title.split('・').map((s,i,a)=>`<span>${s}${i<a.length-1?'・':''}</span>`).join('')}</h2><button type="button" class="btn pin hc-open">飯店卡</button></div>
  <svg class="scene" viewBox="0 0 400 220" aria-hidden="true">${SCENE[d.id]}</svg></div></div>
  <div class="wrap body">${d.note?`<p class="note">${d.note}</p>`:''}
  <ol class="tl">${d.items.map(i=>{const l=i.l||[],m=i.m||[];return `<li><div class="time">${i.t}</div><div class="stop">${ico(i.k)}</div><div class="what"><h3>${i.h}</h3>${i.p.map(x=>`<p>${x}</p>`).join('')}
  ${i.hours?`<ul class="hours">${i.hours.map(h=>`<li><span>${h[0]}</span><b>${h[1]}</b></li>`).join('')}</ul>`:''}
  ${i.tip?`<p class="tip"><b>小提醒</b>　${i.tip}</p>`:''}</div>
- ${l.length||m.length?`<div class="btns">${l.filter(a=>!PIN.has(a[1])).map(a=>btn(R[a[1]],a[0])).join('')}${l.filter(a=>PIN.has(a[1])).map(a=>btn(R[a[1]],a[0],1)).join('')}${m.map(a=>btn(M(a[1]),a[0],1)).join('')}</div>`:''}</li>`}).join('')}</ol></div></section>`).join('');
+ ${links(l,m,i.taxi)}</li>`}).join('')}</ol></div></section>`).join('');
 
 const boxes=[...document.querySelectorAll('.chk input')];
 let saved={};
@@ -406,6 +451,12 @@ try{saved=JSON.parse(localStorage.getItem('fuk-check')||'{}')}catch(e){}
 const upd=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById('cnt').textContent=n+' / '+boxes.length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%'};
 boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('fuk-check',JSON.stringify(saved))}catch(e){}upd()})});
 upd();
+
+/* 飯店卡：開著時盡量不讓螢幕變暗 */
+const hc=document.getElementById('hotel');let lock;
+document.querySelectorAll('.hc-open').forEach(b=>b.addEventListener('click',async()=>{hc.showModal();try{const w=await navigator.wakeLock?.request('screen');hc.open?lock=w:w?.release()}catch(e){}}));
+hc.querySelector('.hc-close').addEventListener('click',()=>hc.close());
+hc.addEventListener('close',()=>{lock?.release();lock=null});
 
 /* 日期一律用日本時間判斷 */
 const DATES={'2027-01-15':'day1','2027-01-16':'day2','2027-01-17':'day3','2027-01-18':'day4'};
