@@ -261,8 +261,77 @@ nav .short{display:none}
  .tabs .hero .boat{width:196px;bottom:62px;right:54px}
 }
 @media(max-width:350px){.trip{grid-template-columns:1fr}.trip>div+div{border-left:0;border-top:2px dashed var(--line)}}
+/* ---------- 動畫 ----------
+   只動 transform／opacity；離開畫面就暫停；系統開啟「減少動態效果」時全部關閉 */
+:is(.hero,.dhead):not(.seen) *{animation-play-state:paused!important}
+.scene{overflow:visible}
+.scene g,.scene path,.steam g{transform-box:fill-box}
+.hero h1 span{animation:pop-up .7s cubic-bezier(.2,1.5,.4,1) backwards}
+.hero h1 span+span{animation-delay:.14s}
+.hero .date{animation:fade .6s .45s backwards}
+.hero .sun{animation:sunrise 1.8s cubic-bezier(.2,.8,.3,1) backwards}
+.hero .boat svg{animation:row-in 2.6s cubic-bezier(.15,.7,.3,1) backwards}
+.hero .branch{transform-origin:100% 0;animation:branch 6s ease-in-out infinite}
+.wave{animation:wave 5s ease-in-out infinite alternate}
+.puff{animation:puff 3.6s ease-in-out infinite}
+.off{animation:blink 7s steps(1) infinite}.off.o2{animation-delay:-3s;animation-duration:9s}.off.o3{animation-delay:-5s}
+.sway{transform-origin:50% 0;animation:sway 3s ease-in-out infinite}.sway.o2{animation-delay:-1.4s}
+.bus{animation:drive 2s cubic-bezier(.15,.7,.3,1) backwards,hum .5s 2s ease-in-out infinite}
+.sail{animation:sail 2.4s cubic-bezier(.15,.7,.3,1) backwards}
+.rock{transform-origin:50% 100%;animation:bob 4.5s ease-in-out infinite}
+.fly{animation:fly 2.2s cubic-bezier(.2,.7,.3,1) backwards,float 4s 2.2s ease-in-out infinite}
+.trail{animation:fade 1s 1.5s backwards}
+.petals{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.petals i,.bit{position:absolute;width:12px;height:12px;border-radius:90% 10% 90% 30%;background:#fff;box-shadow:inset 0 0 0 2px #f7b3c6}
+.petals i{top:-20px;opacity:0;animation:petal 11s linear infinite}
+.petals i:nth-child(1){left:62%}.petals i:nth-child(2){left:78%;animation-delay:-3s;animation-duration:13s}
+.petals i:nth-child(3){left:90%;animation-delay:-6s}.petals i:nth-child(4){left:97%;animation-delay:-9s;animation-duration:14s}
+.petals i:nth-child(5){left:48%;animation-delay:-7.5s;animation-duration:12s;scale:.75}.petals i:nth-child(6){left:70%;animation-delay:-10s;animation-duration:15s;scale:.7}
+.petals i:nth-child(7){left:84%;animation-delay:-1.5s;animation-duration:16s;scale:.8}
+.bit{z-index:9;position:fixed;pointer-events:none}
+/* 路線一站一站接上 */
+.stop{animation:pop .45s calc(var(--i,0)*70ms) cubic-bezier(.2,1.6,.4,1) backwards}
+.tl>li:not(:last-child)::before{transform-origin:50% 0;animation:draw .5s calc(var(--i,0)*70ms + .12s) ease-out backwards}
+.tl>li:not(.seen) .stop,.tl>li:not(.seen)::before{animation-play-state:paused!important}
+.now .stop::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--acc);animation:ping 2.2s ease-out infinite}
+/* 操作回饋 */
+.btn,.chip,.hc-foot>*{transition:transform .15s,background-color .15s}
+:is(.btn,.chip,.hc-foot>*):active{transform:scale(.95)}
+nav a::before{transition:background-color .2s,box-shadow .2s}
+nav a.on::before{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.more>summary i::after,.btns summary::after{transition:transform .2s}
+.chk input:checked{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+#ready{min-height:1.75em;font-weight:700;color:var(--acc)!important}
+#hotel[open]{animation:card .18s ease-out}
+@media(max-width:680px){
+ .tabs .more[open]>div,.btns details[open] .chips{animation:unfold .25s ease-out}
+ .tabs[data-dir="1"] section.cur{animation:from-r .3s ease-out}
+ .tabs[data-dir="-1"] section.cur{animation:from-l .3s ease-out}
+}
+@keyframes pop-up{from{transform:translateY(40px) scale(.8);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes sunrise{from{transform:translateY(170px)}}
+@keyframes row-in{from{transform:translateX(75vw)}}
+@keyframes branch{50%{transform:rotate(-2.5deg)}}
+@keyframes wave{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes puff{0%{transform:translateY(8px);opacity:.15}45%{opacity:1}100%{transform:translateY(-12px);opacity:.15}}
+@keyframes blink{0%,60%{opacity:0}61%,100%{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes drive{from{transform:translateX(-900px)}}
+@keyframes hum{50%{transform:translateY(-1.5px)}}
+@keyframes sail{from{transform:translateX(420px)}}
+@keyframes fly{from{transform:translate(-520px,150px)}}
+@keyframes float{50%{transform:translate(4px,-6px)}}
+@keyframes petal{0%{transform:none;opacity:0}8%{opacity:.95}85%{opacity:.95}100%{transform:translate(-190px,620px) rotate(560deg);opacity:0}}
+@keyframes pop{from{transform:scale(.3)}}
+@keyframes draw{from{transform:scaleY(0)}}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.8);opacity:0}}
+@keyframes unfold{from{transform:translateY(-8px);opacity:0}}
+@keyframes from-r{from{transform:translateX(36px);opacity:0}}
+@keyframes from-l{from{transform:translateX(-36px);opacity:0}}
+@keyframes card{from{transform:scale(.96);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media print{nav{display:none}.hero{height:420px}.tl>li{break-inside:avoid}}
+@media print{*,*::before{animation:none!important}.petals{display:none}nav{display:none}.hero{height:420px}.tl>li{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -286,11 +355,12 @@ nav .short{display:none}
  <svg class="sun" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#fff3d6"/></svg>
  <svg class="yufu" viewBox="0 0 800 260" aria-hidden="true"><path d="M0 260Q200 200 330 74Q356 40 384 56Q404 70 424 50Q452 22 484 62Q610 206 800 260Z" fill="light-dark(#eeb4cb,#6b3553)"/><path d="M330 74Q356 40 384 56Q404 70 424 50Q452 22 484 62L505 88Q482 84 470 96Q456 80 440 92Q424 104 408 90Q392 80 376 98Q360 88 340 96L312 92Z" fill="#fff" opacity=".85"/></svg>
  <svg class="hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46Q220-14 520 40T1200 22V120H0Z" fill="light-dark(#e192b0,#532842)"/></svg>
- <svg class="steam" viewBox="-12 0 100 112" aria-hidden="true"><ellipse cx="38" cy="98" rx="48" ry="13" fill="#b98a6b"/><ellipse cx="38" cy="96" rx="40" ry="9" fill="#2fa3c4"/><use href="#steam"/></svg>
+ <svg class="steam" viewBox="-12 0 100 112" aria-hidden="true"><ellipse cx="38" cy="98" rx="48" ry="13" fill="#b98a6b"/><ellipse cx="38" cy="96" rx="40" ry="9" fill="#2fa3c4"/><g class="puff"><use href="#steam"/></g></svg>
  <svg class="gate" viewBox="-6 0 152 152" aria-hidden="true"><use href="#torii"/></svg>
- <svg class="water" viewBox="0 0 1200 166" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q300-6 600 6T1200 6V166H0Z" fill="light-dark(#86c6d4,#2b5a6b)"/><path d="M60 50h110M330 34h70M250 92h130M560 60h80M1010 40h120M900 104h90" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+ <svg class="water" viewBox="0 0 1200 166" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q300-6 600 6T1200 6V166H0Z" fill="light-dark(#86c6d4,#2b5a6b)"/><path class="wave" d="M60 50h110M330 34h70M250 92h130M560 60h80M1010 40h120M900 104h90" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
  <div class="boat"><svg viewBox="-4 -18 256 114" role="img" aria-label="三個女生坐在柳川的暖桌船上"><use href="#boat"/></svg></div>
  <svg class="branch" viewBox="0 0 300 170" aria-hidden="true"><path d="M300 12Q220 52 160 40Q110 30 60 66M214 42Q232 88 262 104M130 36Q112 22 92 22" stroke="light-dark(#5a3324,#b98a78)" stroke-width="7" fill="none" stroke-linecap="round"/><use href="#ume" transform="translate(160 38) scale(1.5)"/><use href="#ume" transform="translate(62 66) scale(1.25)"/><use href="#ume" transform="translate(252 30) scale(1.7)"/><use href="#ume" transform="translate(262 106) scale(1.35)"/><use href="#ume" transform="translate(92 22)"/><use href="#ume" transform="translate(218 66) scale(.9)"/></svg>
+ <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  <div class="wrap title">
   <h1><span>福岡</span><span>四天三夜</span></h1>
   <p class="date">2027 / 1 / 15 – 1 / 18</p>
@@ -313,6 +383,7 @@ nav .short{display:none}
   <p>勾選會記在你這台手機或電腦的瀏覽器裡，三個人各自勾各自的。</p>
   <div id="cnt">0 / 9</div>
   <div class="meter"><i id="bar"></i></div>
+  <p id="ready" role="status"></p>
  </div>
  <ul>
   <li><label><input type="checkbox" id="c1"><span>護照效期確認與 Visit Japan Web 登錄</span></label></li>
@@ -429,15 +500,15 @@ const SCENE={
  day1:`<rect x="40" y="78" width="74" height="142" rx="4" fill="#d9799a"/><rect x="118" y="36" width="86" height="184" rx="4" fill="#b9527a"/><rect x="208" y="96" width="96" height="124" rx="4" fill="#e58fab"/><rect x="308" y="58" width="72" height="162" rx="4" fill="#c76488"/>
   <path d="M52 94h14v14H52zM80 94h14v14H80zM52 122h14v14H52zM132 54h14v14h-14zM156 54h14v14h-14zM180 82h14v14h-14zM132 82h14v14h-14zM156 110h14v14h-14zM132 138h14v14h-14zM322 76h14v14h-14zM350 76h14v14h-14zM350 104h14v14h-14zM322 132h14v14h-14z" fill="#ffe7a3"/>
   <path d="M204 142h104l8 20H196z" fill="#fff"/><path d="M217 142h15l-2 20h-17zM247 142h15v20h-17zM277 142h14l5 20h-17z" fill="#e0466c"/><rect x="222" y="168" width="68" height="40" rx="3" fill="#ffe7a3"/>
-  <path d="M66 172h40l5 44H61z" fill="#ffc94d"/><path d="M76 178v-10a10 10 0 0 1 20 0v10" fill="none" stroke="#7a3550" stroke-width="4"/><path d="M102 184h32l4 32H98z" fill="#a98be8"/><path d="M110 190v-8a8 8 0 0 1 16 0v8" fill="none" stroke="#7a3550" stroke-width="4"/>`,
+  <path class="off" d="M52 94h14v14H52z" fill="#d9799a"/><path class="off o2" d="M156 54h14v14h-14zM132 138h14v14h-14z" fill="#b9527a"/><path class="off o3" d="M350 104h14v14h-14z" fill="#c76488"/><g class="sway"><path d="M66 172h40l5 44H61z" fill="#ffc94d"/><path d="M76 178v-10a10 10 0 0 1 20 0v10" fill="none" stroke="#7a3550" stroke-width="4"/></g><g class="sway o2"><path d="M102 184h32l4 32H98z" fill="#a98be8"/><path d="M110 190v-8a8 8 0 0 1 16 0v8" fill="none" stroke="#7a3550" stroke-width="4"/></g>`,
  day2:`<path d="M0 220Q92 176 142 76Q156 52 172 66Q182 76 194 58Q210 40 226 66Q288 178 400 220Z" fill="#7fae9b"/><path d="M142 76Q156 52 172 66Q182 76 194 58Q210 40 226 66L238 88Q222 84 214 94Q200 82 188 94Q174 84 160 98Q148 92 132 97Z" fill="#fff"/>
-  <use href="#steam" transform="translate(292 62) scale(1.15)"/><ellipse cx="330" cy="184" rx="68" ry="19" fill="#b98a6b"/><ellipse cx="330" cy="180" rx="58" ry="14" fill="#2fa3c4"/><path d="M296 178h30M334 185h28" stroke="#d5f3fa" stroke-width="3" stroke-linecap="round"/>
-  <rect x="52" y="142" width="152" height="62" rx="12" fill="#e0466c"/><path d="M52 176h152v16a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12z" fill="#fff"/><path d="M64 152h24v20H64zM94 152h24v20H94zM124 152h24v20h-24zM154 152h38l4 20h-42z" fill="#dff4f8"/><g fill="#3f1d2d"><circle cx="86" cy="204" r="12"/><circle cx="170" cy="204" r="12"/></g><g fill="#fff"><circle cx="86" cy="204" r="5"/><circle cx="170" cy="204" r="5"/></g>`,
+  <g class="puff"><use href="#steam" transform="translate(292 62) scale(1.15)"/></g><ellipse cx="330" cy="184" rx="68" ry="19" fill="#b98a6b"/><ellipse cx="330" cy="180" rx="58" ry="14" fill="#2fa3c4"/><path d="M296 178h30M334 185h28" stroke="#d5f3fa" stroke-width="3" stroke-linecap="round"/>
+  <g class="bus"><rect x="52" y="142" width="152" height="62" rx="12" fill="#e0466c"/><path d="M52 176h152v16a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12z" fill="#fff"/><path d="M64 152h24v20H64zM94 152h24v20H94zM124 152h24v20h-24zM154 152h38l4 20h-42z" fill="#dff4f8"/><g fill="#3f1d2d"><circle cx="86" cy="204" r="12"/><circle cx="170" cy="204" r="12"/></g><g fill="#fff"><circle cx="86" cy="204" r="5"/><circle cx="170" cy="204" r="5"/></g></g>`,
  day3:`<path d="M4 178Q60 142 130 146T270 152T396 178Q200 190 4 178Z" fill="#a9c79a"/><use href="#torii" transform="translate(34 22) scale(.92)"/>
   <g transform="translate(-14 0)"><path d="M352 166Q344 120 356 92M354 122Q330 104 314 106M355 108Q376 88 388 92" stroke="#5a3324" stroke-width="8" fill="none" stroke-linecap="round"/><use href="#ume" transform="translate(356 84) scale(1.7)"/><use href="#ume" transform="translate(312 104) scale(1.4)"/><use href="#ume" transform="translate(386 92) scale(1.2)"/><use href="#ume" transform="translate(334 78) scale(1.1)"/><use href="#ume" transform="translate(372 116)"/></g>
-  <path d="M20 184h40M330 200h44M60 206h50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><use href="#boat" transform="translate(112 122) scale(.88)"/>`,
- day4:`<path d="M40 104Q130 96 220 44" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><g transform="translate(276 34) rotate(-22)"><path d="M-52-6Q-52-16-36-16H34Q58-14 62 0Q56 10 34 10H-34Q-50 8-52-6Z" fill="#fff"/><path d="M-52-6-66-34h16l22 18zM-8 0-34 34h18L22 2z" fill="#e0466c"/><path d="M40-9q10 1 14 6H40z" fill="#74479c"/><g fill="#a98be8"><circle cx="-22" cy="-5" r="3"/><circle cx="-8" cy="-5" r="3"/><circle cx="6" cy="-5" r="3"/><circle cx="20" cy="-5" r="3"/></g></g>
-  <use href="#steam" transform="translate(116 66) scale(.8)"/><path d="M76 150h144q-4 46-40 58v6h-64v-6q-36-12-40-58Z" fill="#c03722"/><path d="M80 166h136l-3 9H83Z" fill="#fff" opacity=".85"/><ellipse cx="148" cy="150" rx="72" ry="15" fill="#fff"/><ellipse cx="148" cy="151" rx="63" ry="11" fill="#f3d9a4"/><ellipse cx="122" cy="149" rx="17" ry="7" fill="#e09a86"/><ellipse cx="170" cy="150" rx="13" ry="7" fill="#fff"/><ellipse cx="170" cy="150" rx="7" ry="4" fill="#f5a623"/><path d="M142 146h12M146 152h10M140 156h8" stroke="#5d9b4c" stroke-width="3" stroke-linecap="round"/><path d="M190 148 246 104M198 152 254 114" stroke="#7a4630" stroke-width="5" stroke-linecap="round"/>
+  <path d="M20 184h40M330 200h44M60 206h50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><g class="sail"><g class="rock"><use href="#boat" transform="translate(112 122) scale(.88)"/></g></g>`,
+ day4:`<path class="trail" d="M40 104Q130 96 220 44" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><g class="fly"><g transform="translate(276 34) rotate(-22)"><path d="M-52-6Q-52-16-36-16H34Q58-14 62 0Q56 10 34 10H-34Q-50 8-52-6Z" fill="#fff"/><path d="M-52-6-66-34h16l22 18zM-8 0-34 34h18L22 2z" fill="#e0466c"/><path d="M40-9q10 1 14 6H40z" fill="#74479c"/><g fill="#a98be8"><circle cx="-22" cy="-5" r="3"/><circle cx="-8" cy="-5" r="3"/><circle cx="6" cy="-5" r="3"/><circle cx="20" cy="-5" r="3"/></g></g></g>
+  <g class="puff"><use href="#steam" transform="translate(116 66) scale(.8)"/></g><path d="M76 150h144q-4 46-40 58v6h-64v-6q-36-12-40-58Z" fill="#c03722"/><path d="M80 166h136l-3 9H83Z" fill="#fff" opacity=".85"/><ellipse cx="148" cy="150" rx="72" ry="15" fill="#fff"/><ellipse cx="148" cy="151" rx="63" ry="11" fill="#f3d9a4"/><ellipse cx="122" cy="149" rx="17" ry="7" fill="#e09a86"/><ellipse cx="170" cy="150" rx="13" ry="7" fill="#fff"/><ellipse cx="170" cy="150" rx="7" ry="4" fill="#f5a623"/><path d="M142 146h12M146 152h10M140 156h8" stroke="#5d9b4c" stroke-width="3" stroke-linecap="round"/><path d="M190 148 246 104M198 152 254 114" stroke="#7a4630" stroke-width="5" stroke-linecap="round"/>
   <rect x="292" y="136" width="60" height="74" rx="10" fill="#e88aa6"/><path d="M308 136v-24h28v24" fill="none" stroke="#7a3550" stroke-width="5"/><path d="M308 146v54M322 146v54M336 146v54" stroke="#cf5f82" stroke-width="4" stroke-linecap="round"/><g fill="#3f1d2d"><circle cx="304" cy="212" r="6"/><circle cx="340" cy="212" r="6"/></g>`};
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* 每站一顆主按鈕，其餘收成小標籤；超過 3 個就摺疊 */
@@ -454,17 +525,22 @@ const el=document.getElementById('days');
 el.innerHTML=days.map(d=>`<section class="day" id="${d.id}">
  <div class="dhead"><svg class="ground" viewBox="0 0 1200 66" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q300-10 640 14T1200 8V66H0Z"/></svg>
  <div class="wrap"><div class="txt"><div class="num">Day ${d.n}<small>${d.date}</small></div><h2>${d.title.split('・').map((s,i,a)=>`<span>${s}${i<a.length-1?'・':''}</span>`).join('')}</h2><button type="button" class="btn pin hc-open">飯店卡</button></div>
- <svg class="scene" viewBox="0 0 400 220" aria-hidden="true">${SCENE[d.id]}</svg></div></div>
+ <svg class="scene" viewBox="0 0 400 220" aria-hidden="true">${SCENE[d.id]}</svg></div>${d.id==='day3'?'<div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':''}</div>
  <div class="wrap body">${d.note?`<div class="note">${more(d.noteS,`<p>${d.note}</p>`,d.id+"-note")}</div>`:''}
- <ol class="tl">${d.items.map((i,n)=>{const l=i.l||[],m=i.m||[];return `<li><div class="time">${i.t}</div><div class="stop">${ico(i.k)}</div><div class="what"><h3>${i.h}</h3>${more(i.s,body(i),d.id+'-'+n)}
+ <ol class="tl">${d.items.map((i,n)=>{const l=i.l||[],m=i.m||[];return `<li style="--i:${Math.min(n,4)}"><div class="time">${i.t}</div><div class="stop">${ico(i.k)}</div><div class="what"><h3>${i.h}</h3>${more(i.s,body(i),d.id+'-'+n)}
  ${i.tip?`<p class="tip"><b>小提醒</b>　${i.tip}</p>`:''}</div>
  ${links(l,m,i.taxi)}</li>`}).join('')}</ol></div></section>`).join('');
 
+/* 勾選清單時的花瓣；全部勾完會灑滿畫面 */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const bit=(x,y,frames,opt)=>{if(calm.matches||!document.body.animate)return;const e=document.createElement('i');e.className='bit';e.style.cssText=`left:${x-6}px;top:${y-6}px`;document.body.append(e);e.animate(frames,{fill:'both',...opt}).finished.finally(()=>e.remove())};
+const burst=(x,y)=>{for(let i=0;i<7;i++){const a=i/7*Math.PI*2,d=34+Math.random()*16;bit(x,y,[{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(200deg)`,opacity:0}],{duration:600,easing:'cubic-bezier(.1,.7,.3,1)'})}};
+const shower=()=>{for(let i=0;i<28;i++)bit(Math.random()*innerWidth,-20,[{transform:'none',opacity:1},{transform:`translate(${Math.random()*160-110}px,${innerHeight+50}px) rotate(${400+Math.random()*400}deg)`,opacity:.9}],{duration:2200+Math.random()*1600,delay:Math.random()*900,easing:'ease-in'})};
 const boxes=[...document.querySelectorAll('.chk input')];
 let saved={};
 try{saved=JSON.parse(localStorage.getItem('fuk-check')||'{}')}catch(e){}
-const upd=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById('cnt').textContent=n+' / '+boxes.length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%'};
-boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('fuk-check',JSON.stringify(saved))}catch(e){}upd()})});
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById('cnt').textContent=n+' / '+boxes.length;document.getElementById('bar').style.width=(n/boxes.length*100)+'%';document.getElementById('ready').textContent=n===boxes.length?'都準備好了，出發去福岡！':''};
+boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('fuk-check',JSON.stringify(saved))}catch(e){}upd();if(b.checked){const q=b.getBoundingClientRect();burst(q.x+q.width/2,q.y+q.height/2);if(boxes.every(x=>x.checked))shower()}})});
 upd();
 
 /* 飯店卡：開著時盡量不讓螢幕變暗 */
@@ -516,12 +592,18 @@ let opened=[];try{opened=JSON.parse(sessionStorage.getItem('fuk-open')||'[]')}ca
 folds.forEach(f=>f.addEventListener('toggle',()=>{if(!small.matches)return;opened=folds.filter(x=>x.open).map(x=>x.dataset.key);try{sessionStorage.setItem('fuk-open',JSON.stringify(opened))}catch(e){}}));
 const sync=()=>{root.classList.toggle('tabs',small.matches);folds.forEach(f=>f.open=!small.matches||opened.includes(f.dataset.key));if(small.matches)view?show(view):start()};
 sync();small.addEventListener('change',sync);
-navLinks.forEach(a=>a.addEventListener('click',e=>{if(!small.matches)return;e.preventDefault();const id=a.hash.slice(1);if(id!==view){show(id);remember(id,'pushState')}top0()}));
+navLinks.forEach(a=>a.addEventListener('click',e=>{if(!small.matches)return;e.preventDefault();const id=a.hash.slice(1);if(id!==view){const at=i=>navLinks.findIndex(a=>a.hash==='#'+i);root.dataset.dir=at(id)>at(view)?1:-1;show(id);remember(id,'pushState')}top0()}));
 addEventListener('popstate',e=>{if(!small.matches)return;const id=valid(e.state?.view)||valid(location.hash.slice(1));if(id&&id!==view)show(id)});
 
 /* 換日後再打開，自動跳到新的一天 */
 let lastDate=jst().date;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;markNow();const d=jst().date;if(d!==lastDate){lastDate=d;if(small.matches&&DATES[d]){show(DATES[d]);remember(view,'replaceState');top0()}}});
+
+/* 看得到才播放：場景離開畫面就暫停，站點第一次出現時接上路線 */
+const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)));
+document.querySelectorAll('.hero,.dhead').forEach(e=>live.observe(e));
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');once.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.tl>li').forEach(e=>once.observe(e));
 
 /* 電腦版：捲動時標示目前區塊 */
 const navObs=new IntersectionObserver(es=>{if(small.matches)return;es.forEach(e=>{if(!e.isIntersecting)return;setOn(e.target.id);const a=navLinks.find(a=>a.hash==='#'+e.target.id);if(a)sc.scrollTo({left:a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})})},{rootMargin:'-40% 0px -55% 0px'});
