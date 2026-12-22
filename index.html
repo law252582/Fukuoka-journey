@@ -2,7 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd0dc" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#21111a" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="福岡行程">
 <title>福岡四天三夜</title>
 <meta name="claude:search" content="四天三夜福岡女子旅行的行程網頁，粉色系可愛插畫風格。可逐日查看時間軸、交通方式、餐廳與體檢提醒，點按鈕開啟 Google 地圖路線，並勾選行前檢查清單。類似旅遊手帳、行程小冊或旅行電子書。">
 <meta name="robots" content="noindex">
@@ -14,7 +20,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet" crossorigin>
 <style>
 /* ---------- 色彩：粉色為底，每天一個代表色 ---------- */
 :root{color-scheme:light dark;
@@ -82,6 +88,8 @@ nav a:first-child::after{left:50%}nav a:last-child::after{right:50%}
 nav a.on{color:var(--c)}nav a.on::before{background:var(--c)}
 nav a:focus-visible{outline-offset:-4px;border-radius:14px}
 
+nav .short{display:none}
+
 /* ---------- 機場交通 ---------- */
 .air{padding-block:clamp(48px,7vw,84px);--bus:light-dark(#f2b531,#d99a2b)}
 .air h2,.chk h2{font-size:clamp(28px,4vw,40px)}
@@ -106,7 +114,11 @@ nav a:focus-visible{outline-offset:-4px;border-radius:14px}
 .dhead h2 span{display:inline-block}
 .dhead .ground{position:absolute;z-index:-2;left:0;bottom:0;width:100%;height:66px;fill:var(--gnd)}
 .dhead .scene{position:absolute;z-index:-1;right:0;bottom:0;width:min(44%,460px);height:auto}
-.today{display:inline-block;margin-left:8px;background:var(--acc);color:var(--on);border-radius:99px;padding:0 12px;font-size:14px}
+.today{display:inline-block;margin-left:8px;background:var(--acc);color:var(--on);border-radius:99px;padding:0 12px;font-size:14px;line-height:1.6}
+.mark{display:inline-block;margin-left:8px;padding:0 10px;border-radius:99px;font-size:13px;line-height:1.6;background:var(--acc);color:var(--on)}
+.mark.next{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.now .stop{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,var(--bg))}
+@media(min-width:681px){.tl .mark{display:table;margin:4px 0 0 auto}}
 .day .body{padding-block:36px clamp(56px,7vw,88px)}
 .note{background:var(--card);border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);border-radius:20px;padding:16px 20px;margin-bottom:36px;font-size:15px}
 .tl{list-style:none;margin:0;padding:0}
@@ -179,6 +191,33 @@ nav a:focus-visible{outline-offset:-4px;border-radius:14px}
  .chk .wrap{grid-template-columns:1fr}
  .chk ul{padding:4px 18px}
 }
+/* ---------- 手機：分頁＋底部選單（.tabs 由程式在窄螢幕加上） ---------- */
+@media screen and (max-width:680px){
+ .tabs{scroll-padding-top:16px}
+ .tabs body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ .tabs section:not(.cur),.tabs:not(.home) :is(.hero,.trip){display:none}
+ .tabs nav{position:fixed;inset:auto 0 0;margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--card);backdrop-filter:none;box-shadow:0 -8px 24px -12px light-dark(rgb(150 40 80/.35),#000)}
+ .tabs nav .scroll{padding:0 6px;overflow:visible}
+ .tabs nav a{flex:1 1 0;padding:9px 0 7px;font-size:14px;min-height:62px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .tabs nav a::before{background:var(--card)}
+ .tabs nav a.on::before{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,var(--card))}
+ .tabs nav a::after{top:16px}
+ .tabs nav a.on{font-weight:900}
+ .tabs nav .full{display:none}.tabs nav .short{display:inline}
+ .tabs.home .chk{margin-top:24px;padding-top:32px}
+ .tabs .hero{height:348px}
+ .tabs .hero .title{padding-top:40px}
+ .tabs .hero h1{font-size:min(14vw,76px);white-space:nowrap}.tabs .hero h1 span{display:inline-block}
+ .tabs .hero .date{margin-top:4px;font-size:16px}
+ .tabs .hero .branch{width:104px;top:-8px}
+ .tabs .hero .sun{width:58px;top:108px;right:7%}
+ .tabs .hero .yufu{width:430px;right:-24%;bottom:136px}
+ .tabs .hero .hill{height:76px;bottom:112px}
+ .tabs .hero .water{height:122px}
+ .tabs .hero .gate{width:78px;bottom:126px}
+ .tabs .hero .steam{width:54px;bottom:132px}
+ .tabs .hero .boat{width:196px;bottom:62px;right:54px}
+}
 @media(max-width:350px){.trip{grid-template-columns:1fr}.trip>div+div{border-left:0;border-top:2px dashed var(--line)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{nav{display:none}.hero{height:420px}.tl>li{break-inside:avoid}}
@@ -223,7 +262,7 @@ nav a:focus-visible{outline-offset:-4px;border-radius:14px}
 </div>
 
 <nav aria-label="行程導覽"><div class="scroll">
- <a href="#check">行前清單</a><a href="#airport" style="--c:light-dark(#d99a1c,#f2b84b)">機場交通</a><a href="#day1">Day 1 天神</a><a href="#day2">Day 2 由布院</a><a href="#day3">Day 3 太宰府・柳川</a><a href="#day4">Day 4 返台</a>
+ <a href="#check" aria-label="行前清單"><span class="full">行前清單</span><span class="short">清單</span></a><a href="#airport" style="--c:light-dark(#d99a1c,#f2b84b)" aria-label="機場交通"><span class="full">機場交通</span><span class="short">機場</span></a><a href="#day1" aria-label="Day 1 天神"><span class="full">Day 1 天神</span><span class="short">D1</span></a><a href="#day2" aria-label="Day 2 由布院"><span class="full">Day 2 由布院</span><span class="short">D2</span></a><a href="#day3" aria-label="Day 3 太宰府・柳川"><span class="full">Day 3 太宰府・柳川</span><span class="short">D3</span></a><a href="#day4" aria-label="Day 4 返台"><span class="full">Day 4 返台</span><span class="short">D4</span></a>
 </div></nav>
 
 <section class="chk" id="check"><div class="wrap">
@@ -368,13 +407,63 @@ const upd=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById
 boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener('change',()=>{saved[b.id]=b.checked;try{localStorage.setItem('fuk-check',JSON.stringify(saved))}catch(e){}upd()})});
 upd();
 
-const now=new Date(),key=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
-const iso={day1:'2027-1-15',day2:'2027-1-16',day3:'2027-1-17',day4:'2027-1-18'};
-for(const id in iso){if(iso[id]===key){const s=document.querySelector('#'+id+' .dhead small');if(s){const t=document.createElement('span');t.className='today';t.textContent='今天';s.appendChild(t)}}}
+/* 日期一律用日本時間判斷 */
+const DATES={'2027-01-15':'day1','2027-01-16':'day2','2027-01-17':'day3','2027-01-18':'day4'};
+const jst=()=>{const [d,t]=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).split(' ');const [h,m]=t.split(':');return{date:d,min:h*60+ +m}};
+const toMin=t=>{const [h,m]=t.split(':');return h*60+ +m};
 
-const navLinks=[...document.querySelectorAll('nav a')],sc=document.querySelector('nav .scroll');
-const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on&&sc)sc.scrollTo({left:a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})})})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
+/* 標出今天、現在、下一站 */
+const markNow=()=>{
+ document.querySelectorAll('.mark,.today').forEach(e=>e.remove());
+ document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));
+ const {date,min}=jst(),id=DATES[date];if(!id)return;
+ document.querySelector('#'+id+' .dhead small').insertAdjacentHTML('beforeend','<span class="today">今天</span>');
+ const lis=[...document.querySelectorAll('#'+id+' .tl>li')],times=days.find(d=>d.id===id).items.map(i=>{const [a,b]=i.t.split('–');return[toMin(a),b?toMin(b):toMin(a)+60]});
+ const put=(i,c,txt)=>{if(i<0)return;lis[i].classList.add(c);lis[i].querySelector('.time').insertAdjacentHTML('beforeend',`<span class="mark ${c}">${txt}</span>`)};
+ put(times.findIndex(([a,b])=>a<=min&&min<b),'now','現在');
+ lis.forEach(l=>l.classList.remove('next'));
+ put(times.findIndex(([a])=>a>min),'next','下一站');
+};
+markNow();setInterval(markNow,30000);
+
+const root=document.documentElement,navLinks=[...document.querySelectorAll('nav a')],sc=document.querySelector('nav .scroll');
+const secs=[...document.querySelectorAll('section[id]')],small=matchMedia('(max-width:680px)');
+const setOn=id=>navLinks.forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+
+/* 手機分頁：一次只顯示一個區塊 */
+let view;
+const show=id=>{view=id;secs.forEach(s=>s.classList.toggle('cur',s.id===id));root.classList.toggle('home',id==='check');setOn(id)};
+const top0=()=>scrollTo({top:0,behavior:'instant'});
+const valid=id=>secs.some(s=>s.id===id)&&id;
+const remember=(id,fn)=>history[fn]({view:id,date:jst().date},'');
+/* 進站順序：連結指定的分頁 → 同一天內上次看的分頁 → 旅行當天 → 清單 */
+const start=()=>{
+ const st=history.state,kept=st&&st.date===jst().date&&valid(st.view),linked=valid(location.hash.slice(1)),today=DATES[jst().date];
+ show(kept||linked||today||'check');
+ if(!kept&&!linked&&today)(document.querySelector('.tl>.now')||document.querySelector('.tl>.next:not(:first-child)'))?.scrollIntoView({behavior:'instant'});
+ else if(!kept&&linked)top0();
+ remember(view,'replaceState');
+};
+const sync=()=>{root.classList.toggle('tabs',small.matches);if(small.matches)view?show(view):start()};
+sync();small.addEventListener('change',sync);
+navLinks.forEach(a=>a.addEventListener('click',e=>{if(!small.matches)return;e.preventDefault();const id=a.hash.slice(1);if(id!==view){show(id);remember(id,'pushState')}top0()}));
+addEventListener('popstate',e=>{if(!small.matches)return;const id=valid(e.state?.view)||valid(location.hash.slice(1));if(id&&id!==view)show(id)});
+
+/* 換日後再打開，自動跳到新的一天 */
+let lastDate=jst().date;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;markNow();const d=jst().date;if(d!==lastDate){lastDate=d;if(small.matches&&DATES[d]){show(DATES[d]);remember(view,'replaceState');top0()}}});
+
+/* 電腦版：捲動時標示目前區塊 */
+const navObs=new IntersectionObserver(es=>{if(small.matches)return;es.forEach(e=>{if(!e.isIntersecting)return;setOn(e.target.id);const a=navLinks.find(a=>a.hash==='#'+e.target.id);if(a)sc.scrollTo({left:a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>navObs.observe(s));
+
+/* 離線可看：載齊所有分頁的字型後，交給 sw.js 存起來 */
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',async()=>{try{
+ await navigator.serviceWorker.register('sw.js');
+ const reg=await navigator.serviceWorker.ready,txt=[...new Set(document.body.textContent)].join('');
+ await Promise.allSettled([400,700,900].map(w=>document.fonts.load(w+' 16px "Chiron GoRound TC"',txt)));
+ reg.active.postMessage(performance.getEntriesByType('resource').map(r=>r.name).filter(u=>/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)));
+}catch(e){}});
 }
 </script>
 </body>
