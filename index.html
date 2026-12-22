@@ -164,6 +164,9 @@ nav .short{display:none}
 .hours li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:2px dotted var(--line)}
 .hours b{white-space:nowrap}
 
+.more>summary{display:none}
+.more p+p{margin-top:6px}
+
 /* ---------- 清單 ---------- */
 .chk{background:light-dark(#ffdfe7,#38192a);padding-block:clamp(48px,7vw,84px)}
 .chk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 56px;align-items:start}
@@ -234,6 +237,16 @@ nav .short{display:none}
  .tabs.home .chk{margin-top:24px;padding-top:32px}
  .tabs .dhead .hc-open{display:inline-flex;margin-top:12px;background:var(--card)}
  .tabs .dhead .wrap{padding-bottom:176px}.tabs .dhead .scene{width:min(100%,300px)}
+ .tabs .more>summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;line-height:1.55;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+ .tabs .more>summary::-webkit-details-marker{display:none}
+ .tabs .more>summary span{flex:1;text-wrap:balance}
+ .tabs .more>summary i{flex:none;margin-right:4px;display:flex;align-items:center;gap:7px;font-style:normal;font-weight:700;font-size:14px;color:var(--acc)}
+ .tabs .more>summary i::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+ .tabs .more[open]>summary i::after{transform:translateY(2px) rotate(225deg)}
+ .tabs .more>div{padding:8px 0 4px;border-top:2px dotted var(--line)}
+ .tabs .what h3{margin-bottom:2px}.tabs .tip{margin-top:8px}
+ .tabs .note{padding:10px 16px;margin-bottom:28px}
+ .tabs .tl>li{padding-bottom:30px}
  .tabs .hero{height:348px}
  .tabs .hero .title{padding-top:40px}
  .tabs .hero h1{font-size:min(14vw,76px);white-space:nowrap}.tabs .hero h1 span{display:inline-block}
@@ -383,32 +396,32 @@ const R={
 const days=[
  {id:'day1',n:'1',date:'1/15 週五',title:'抵達福岡・天神逛街・黑豚豬排晚餐',items:[
   {k:'bus',t:'10:00–11:15',h:'福岡機場國際線 → 博多站筑紫口',p:['搭國際線直達巴士約 25 分鐘／310 日圓，照上方速記前往博多站寄放行李。'],tip:'寄在有人顧的行李櫃台的話，要確認幾點關門，晚上 21:00 才會回來拿。',l:[['機場 → 博多站路線','air2hkt']]},
-  {k:'food',t:'11:30–13:00',h:'午餐｜うなぎ処 陶華堂',m:[['陶華堂','うなぎ処 陶華堂 天神']],p:['博多站搭地鐵空港線（往姪濱，3 站約 5 分鐘）到天神站，步行約 5 分鐘。週五午餐營業至 15:00。'],tip:'若航班延誤或通關排隊，趕不上午餐營業時間，就改吃天神站周邊不用久等的店。',l:[['博多站 → 陶華堂路線','hkt2eel']]},
-  {k:'bag',t:'13:00–17:15',h:'天神商圈逛街',m:[['福岡 PARCO','福岡パルコ'],['天神地下街','天神地下街'],['mina 天神','ミーナ天神']],p:['全程步行：福岡 PARCO（吉依卡哇）→ 天神地下街 → mina 天神（UNIQLO、GU、3COINS）。','順便買好隔天一日遊的早餐或零食。']},
-  {k:'food',t:'17:30–19:30',h:'晚餐｜黒豚とんかつ くろまつ',p:['大名 2-1-38（LIBREMENT FUKUOKA 1 樓），從天神步行約 10 分鐘。晚上 17:00 開始營業，每人約 2,000–3,000 日圓。','評論說會排隊，建議 17:30 前到；吃完還有時間在大名、天神再逛一下。'],tip:'只收現金，記得帶夠日圓。出發前再確認週五的營業時間。',l:[['黑豚豬排店','kuro']]},
-  {k:'bus',t:'21:00',h:'天神 → 博多站 → 飯店',p:['天神站搭地鐵空港線回博多站取行李，再步行約 10 分鐘（700 公尺）到飯店；大件行李可改搭計程車約 3–5 分鐘。'],taxi:1,l:[['博多站 → 飯店步行路線','hkt2hotel']]}
+  {k:'food',t:'11:30–13:00',h:'午餐｜うなぎ処 陶華堂',s:'地鐵 3 站，再步行約 5 分鐘，營業至 15:00',m:[['陶華堂','うなぎ処 陶華堂 天神']],p:['博多站搭地鐵空港線（往姪濱，3 站約 5 分鐘）到天神站，步行約 5 分鐘。週五午餐營業至 15:00。'],tip:'若航班延誤或通關排隊，趕不上午餐營業時間，就改吃天神站周邊不用久等的店。',l:[['博多站 → 陶華堂路線','hkt2eel']]},
+  {k:'bag',t:'13:00–17:15',h:'天神商圈逛街',s:'福岡 PARCO → 天神地下街 → mina 天神',m:[['福岡 PARCO','福岡パルコ'],['天神地下街','天神地下街'],['mina 天神','ミーナ天神']],p:['全程步行：福岡 PARCO（吉依卡哇）→ 天神地下街 → mina 天神（UNIQLO、GU、3COINS）。','順便買好隔天一日遊的早餐或零食。']},
+  {k:'food',t:'17:30–19:30',h:'晚餐｜黒豚とんかつ くろまつ',s:'從天神步行約 10 分鐘，每人約 2,000–3,000 日圓',p:['大名 2-1-38（LIBREMENT FUKUOKA 1 樓），從天神步行約 10 分鐘。晚上 17:00 開始營業，每人約 2,000–3,000 日圓。','評論說會排隊，建議 17:30 前到；吃完還有時間在大名、天神再逛一下。'],tip:'只收現金，記得帶夠日圓。出發前再確認週五的營業時間。',l:[['黑豚豬排店','kuro']]},
+  {k:'bus',t:'21:00',h:'天神 → 博多站 → 飯店',s:'地鐵回博多站取行李，再步行約 10 分鐘',p:['天神站搭地鐵空港線回博多站取行李，再步行約 10 分鐘（700 公尺）到飯店；大件行李可改搭計程車約 3–5 分鐘。'],taxi:1,l:[['博多站 → 飯店步行路線','hkt2hotel']]}
  ]},
  {id:'day2',n:'2',date:'1/16 週六',title:'KKday 由布院・別府地獄一日遊',items:[
   {k:'bus',t:'07:45–08:00',h:'飯店 → 博多站筑紫口集合',m:[['博多站筑紫口集合點','博多駅 筑紫口']],p:['步行約 10 分鐘。方案要求提前 10 分鐘到。'],tip:'務必 07:50 前到場，逾時不候且不退費。'},
-  {k:'onsen',t:'08:00–18:30',h:'專車大分一日遊',m:[['如意輪寺（青蛙寺）','如意輪寺 かえる寺 小郡'],['由布岳','由布岳'],['湯布院町','湯の坪街道 由布院'],['金鱗湖','金鱗湖'],['灶地獄','かまど地獄 別府'],['海地獄','海地獄 別府']],p:['約 10 小時，筆記記錄每人 1,432 元。全程遊覽車往返，不需自己轉乘。','如意輪寺（青蛙寺）→ 由布岳 → 湯布院町（午餐自理）→ 金鱗湖 → 別府地獄溫泉（灶地獄／海地獄），18:30 回到博多站。'],tip:'下單選「純由布院＋別府巴士方案」，避免選到含太宰府（和 Day 3 重複）或需 4 人成團的由布院之森方案。先領滿額折扣券再結帳；方案不含個人旅遊保險。',l:[['KKday 行程頁','kkday']]},
-  {k:'food',t:'18:30–20:30',h:'晚餐｜ディプパレス 博多本店',p:['博多區吉塚 3-28-14，每日 11:00–23:00。就在飯店附近：從博多站筑紫口先走約 10 分鐘到飯店，再散步約 9 分鐘即達，吃完走回飯店也很近。','備案：太累就從博多站搭短程計程車直達。'],l:[['晚餐餐廳','dip'],['飯店 → 晚餐餐廳步行路線','hotel2dip']]}
+  {k:'onsen',t:'08:00–18:30',h:'專車大分一日遊',s:'全程遊覽車，午餐自理，18:30 回博多站',m:[['如意輪寺（青蛙寺）','如意輪寺 かえる寺 小郡'],['由布岳','由布岳'],['湯布院町','湯の坪街道 由布院'],['金鱗湖','金鱗湖'],['灶地獄','かまど地獄 別府'],['海地獄','海地獄 別府']],p:['約 10 小時，筆記記錄每人 1,432 元。全程遊覽車往返，不需自己轉乘。','如意輪寺（青蛙寺）→ 由布岳 → 湯布院町（午餐自理）→ 金鱗湖 → 別府地獄溫泉（灶地獄／海地獄），18:30 回到博多站。'],tip:'下單選「純由布院＋別府巴士方案」，避免選到含太宰府（和 Day 3 重複）或需 4 人成團的由布院之森方案。先領滿額折扣券再結帳；方案不含個人旅遊保險。',l:[['KKday 行程頁','kkday']]},
+  {k:'food',t:'18:30–20:30',h:'晚餐｜ディプパレス 博多本店',s:'從飯店散步約 9 分鐘，營業至 23:00',p:['博多區吉塚 3-28-14，每日 11:00–23:00。就在飯店附近：從博多站筑紫口先走約 10 分鐘到飯店，再散步約 9 分鐘即達，吃完走回飯店也很近。','備案：太累就從博多站搭短程計程車直達。'],l:[['晚餐餐廳','dip'],['飯店 → 晚餐餐廳步行路線','hotel2dip']]}
  ]},
- {id:'day3',n:'3',date:'1/17 週日',title:'太宰府・竈門神社・柳川遊船・泡湯',note:'今天用 KKday「太宰府柳川暢遊電子套票」：包含西鐵電車（藥院⇄太宰府⇄柳川）、柳川遊船船票、梅枝餅兌換券一個，還有太宰府、柳川各店家優惠券。觀光列車「旅人」「水都」免預約、免加價。中途只能在太宰府站、西鐵柳川站出站，船票只能在松月乘船場用。價格以 KKday 頁面為準。',items:[
-  {k:'bus',t:'08:15–09:05',h:'博多站 → 太宰府天滿宮',tip:'電子憑證要用手機打開出示，截圖無效；換好的實體票不能走自動驗票口，進出站都要給站務人員看。三張票一開始使用就會同時生效。',m:[['旅人巴士乘車處','博多バスターミナル']],p:['博多站搭地鐵七隈線到藥院（3 站，幾分鐘）→ 到西鐵藥院站中央檢票口，出示 KKday 電子憑證換實體票 → 西鐵天神大牟田線到西鐵二日市 → 轉西鐵太宰府線到太宰府站 → 步行 5 分鐘。','不買套票的話，最輕鬆的是在博多巴士總站 1 樓 11 號乘車處搭「旅人」直達巴士，約 45 分鐘，週末 8 點多就有車。'],l:[['博多站 → 天滿宮路線','hkt2dzf'],['KKday 套票頁面','pass']]},
+ {id:'day3',n:'3',date:'1/17 週日',title:'太宰府・竈門神社・柳川遊船・泡湯',noteS:'今天用 KKday 電子套票，中途只能在太宰府站、西鐵柳川站出站',note:'今天用 KKday「太宰府柳川暢遊電子套票」：包含西鐵電車（藥院⇄太宰府⇄柳川）、柳川遊船船票、梅枝餅兌換券一個，還有太宰府、柳川各店家優惠券。觀光列車「旅人」「水都」免預約、免加價。中途只能在太宰府站、西鐵柳川站出站，船票只能在松月乘船場用。價格以 KKday 頁面為準。',items:[
+  {k:'bus',t:'08:15–09:05',h:'博多站 → 太宰府天滿宮',s:'地鐵到藥院換實體票，再搭西鐵，二日市轉車',tip:'電子憑證要用手機打開出示，截圖無效；換好的實體票不能走自動驗票口，進出站都要給站務人員看。三張票一開始使用就會同時生效。',m:[['旅人巴士乘車處','博多バスターミナル']],p:['博多站搭地鐵七隈線到藥院（3 站，幾分鐘）→ 到西鐵藥院站中央檢票口，出示 KKday 電子憑證換實體票 → 西鐵天神大牟田線到西鐵二日市 → 轉西鐵太宰府線到太宰府站 → 步行 5 分鐘。','不買套票的話，最輕鬆的是在博多巴士總站 1 樓 11 號乘車處搭「旅人」直達巴士，約 45 分鐘，週末 8 點多就有車。'],l:[['博多站 → 天滿宮路線','hkt2dzf'],['KKday 套票頁面','pass']]},
   {k:'torii',t:'09:05–10:15',h:'太宰府天滿宮參拜・表參道散步',tip:'今天午餐會很晚（可能 14:00 之後），在表參道先吃梅枝餅墊胃。',m:[['太宰府天滿宮','太宰府天満宮']],p:['控制在約 1 小時，記得吃梅枝餅，接著上山去竈門神社。']},
-  {k:'torii',t:'10:15–11:15',h:'寶滿宮 竈門神社',tip:'竈門神社門口不一定有計程車在等。上山時請司機等你們，或先問好叫車電話。',p:['營業 08:30–18:00。三人直接搭計程車上下山最省力：天滿宮上山約 4 分鐘（2.1 公里），參拜完下山到太宰府站約 6 分鐘（3.1 公里）。'],l:[['天滿宮 → 竈門神社','dzf2kmd'],['竈門神社 → 太宰府站','kmd2sta']]},
-  {k:'bus',t:'11:20–12:25',h:'太宰府站 → 西鐵柳川站',p:['約 1 小時：西鐵太宰府線到西鐵二日市（2 站）→ 轉西鐵天神大牟田線往柳川（9 站）→ 西鐵柳川站出站後，到遊船洽詢中心等接駁車去松月乘船場。'],l:[['太宰府站 → 柳川路線','sta2ygw'],['松月乘船場','shogetsu']]},
-  {k:'boat',t:'12:30–16:00',h:'先搭暖桌船，下船再吃鰻魚',tip:'下船後才排鰻魚飯，週日常要排隊，可能 14:00 過後才吃得到，16:00 前要回到西鐵柳川站。',m:[['御花（遊船終點）','柳川藩主立花邸 御花']],p:['一到就先上船：1 月有放火鉢暖桌的「こたつ舟」，單程約 60–70 分鐘。','遊船是單程，終點在御花・沖端一帶，鰻魚蒸籠飯名店多在那裡，下船直接吃（週日可能要排隊）。吃完搭乘船公司的接駁巴士或計程車回西鐵柳川站。','各點營運時間（以當日公告為準）：'],hours:[['柳川觀光開發 松月乘船場','09:30–15:00'],['柳川市遊客服務中心','至 17:00']]},
-  {k:'bus',t:'16:00–17:15',h:'西鐵柳川站 → 博多站 → 飯店',p:['約 1 小時：西鐵天神大牟田線（往福岡天神，7 站）→ 藥院站轉地鐵七隈線（往博多，3 站）→ 博多站步行 10 分鐘或短程計程車回飯店放戰利品休息。'],taxi:1,l:[['柳川 → 博多站路線','ygw2hkt']]},
-  {k:'onsen',t:'17:30–19:30',h:'泡湯｜みなと温泉 波葉の湯',m:[['港溫泉 波葉之湯','みなと温泉 波葉の湯']],p:['在博多碼頭的 Bayside Place，天然溫泉露天風呂，搭完暖桌船剛好溫暖身體。','從飯店搭計程車約 10–15 分鐘（三人分攤）；或在博多站博多口搭 99 號巴士往博多ふ頭，約 20 分鐘到終點。','週末入湯約 1,250 日圓，加岩盤浴約 1,980 日圓。10:00–22:15 可入場。'],tip:'回到飯店只有約 15 分鐘就要出發，回程路上先想好要帶什麼。毛巾要另外付費，可以自備。'},
-  {k:'food',t:'20:00–21:30',h:'晚餐｜燒肉上',p:['渡邊通 2-2-8 2 樓，週日 17:00–00:00，每人約 3,000–7,000 日圓。從溫泉搭計程車約 10–15 分鐘，或搭 90 號巴士到天神再走過去。','吃完在渡邊通站搭地鐵七隈線 2 站回博多站，再走回飯店。'],tip:'週日晚上三人用餐，建議先訂 20:00 的位子，泡完湯過去比較不趕。',l:[['燒肉上','yaki']]}
+  {k:'torii',t:'10:15–11:15',h:'寶滿宮 竈門神社',s:'計程車上山約 4 分鐘，下山約 6 分鐘',tip:'竈門神社門口不一定有計程車在等。上山時請司機等你們，或先問好叫車電話。',p:['營業 08:30–18:00。三人直接搭計程車上下山最省力：天滿宮上山約 4 分鐘（2.1 公里），參拜完下山到太宰府站約 6 分鐘（3.1 公里）。'],l:[['天滿宮 → 竈門神社','dzf2kmd'],['竈門神社 → 太宰府站','kmd2sta']]},
+  {k:'bus',t:'11:20–12:25',h:'太宰府站 → 西鐵柳川站',s:'西鐵約 1 小時，在西鐵二日市轉車',p:['約 1 小時：西鐵太宰府線到西鐵二日市（2 站）→ 轉西鐵天神大牟田線往柳川（9 站）→ 西鐵柳川站出站後，到遊船洽詢中心等接駁車去松月乘船場。'],l:[['太宰府站 → 柳川路線','sta2ygw'],['松月乘船場','shogetsu']]},
+  {k:'boat',t:'12:30–16:00',h:'先搭暖桌船，下船再吃鰻魚',s:'遊船單程約 60–70 分鐘，乘船場營運到 15:00',tip:'下船後才排鰻魚飯，週日常要排隊，可能 14:00 過後才吃得到，16:00 前要回到西鐵柳川站。',m:[['御花（遊船終點）','柳川藩主立花邸 御花']],p:['一到就先上船：1 月有放火鉢暖桌的「こたつ舟」，單程約 60–70 分鐘。','遊船是單程，終點在御花・沖端一帶，鰻魚蒸籠飯名店多在那裡，下船直接吃（週日可能要排隊）。吃完搭乘船公司的接駁巴士或計程車回西鐵柳川站。','各點營運時間（以當日公告為準）：'],hours:[['柳川觀光開發 松月乘船場','09:30–15:00'],['柳川市遊客服務中心','至 17:00']]},
+  {k:'bus',t:'16:00–17:15',h:'西鐵柳川站 → 博多站 → 飯店',s:'約 1 小時，在藥院站轉地鐵七隈線',p:['約 1 小時：西鐵天神大牟田線（往福岡天神，7 站）→ 藥院站轉地鐵七隈線（往博多，3 站）→ 博多站步行 10 分鐘或短程計程車回飯店放戰利品休息。'],taxi:1,l:[['柳川 → 博多站路線','ygw2hkt']]},
+  {k:'onsen',t:'17:30–19:30',h:'泡湯｜みなと温泉 波葉の湯',s:'從飯店搭計程車約 10–15 分鐘，入湯約 1,250 日圓',m:[['港溫泉 波葉之湯','みなと温泉 波葉の湯']],p:['在博多碼頭的 Bayside Place，天然溫泉露天風呂，搭完暖桌船剛好溫暖身體。','從飯店搭計程車約 10–15 分鐘（三人分攤）；或在博多站博多口搭 99 號巴士往博多ふ頭，約 20 分鐘到終點。','週末入湯約 1,250 日圓，加岩盤浴約 1,980 日圓。10:00–22:15 可入場。'],tip:'回到飯店只有約 15 分鐘就要出發，回程路上先想好要帶什麼。毛巾要另外付費，可以自備。'},
+  {k:'food',t:'20:00–21:30',h:'晚餐｜燒肉上',s:'從溫泉搭計程車約 10–15 分鐘，每人約 3,000–7,000 日圓',p:['渡邊通 2-2-8 2 樓，週日 17:00–00:00，每人約 3,000–7,000 日圓。從溫泉搭計程車約 10–15 分鐘，或搭 90 號巴士到天神再走過去。','吃完在渡邊通站搭地鐵七隈線 2 站回博多站，再走回飯店。'],tip:'週日晚上三人用餐，建議先訂 20:00 的位子，泡完湯過去比較不趕。',l:[['燒肉上','yaki']]}
  ]},
  {id:'day4',n:'4',date:'1/18 週一',title:'櫛田神社・天神拉麵・補貨返台',items:[
   {k:'locker',t:'09:30–10:00',h:'飯店 → 博多站寄物',p:['退房後拉行李到博多站寄放（步行約 10 分鐘）。']},
-  {k:'torii',t:'10:00–10:45',h:'博多站 → 櫛田神社參拜',p:['沿はかた駅前通り步行約 14 分鐘／1 公里，09:00–17:00 開放。'],l:[['博多站 → 櫛田神社步行路線','hkt2kushida']]},
-  {k:'food',t:'11:00–12:30',h:'午餐｜麵屋Gaga 天神店',m:[['麵屋Gaga 天神店','麺屋Gaga 天神店']],p:['每日 11:00–00:00 營業、無午休，週一也有開。從櫛田神社走到附近的中洲川端站，搭地鐵空港線 1 站就到天神站。','吃完搭空港線回博多站。']},
+  {k:'torii',t:'10:00–10:45',h:'博多站 → 櫛田神社參拜',s:'步行約 14 分鐘，09:00–17:00 開放',p:['沿はかた駅前通り步行約 14 分鐘／1 公里，09:00–17:00 開放。'],l:[['博多站 → 櫛田神社步行路線','hkt2kushida']]},
+  {k:'food',t:'11:00–12:30',h:'午餐｜麵屋Gaga 天神店',s:'從中洲川端站搭地鐵 1 站到天神站',m:[['麵屋Gaga 天神店','麺屋Gaga 天神店']],p:['每日 11:00–00:00 營業、無午休，週一也有開。從櫛田神社走到附近的中洲川端站，搭地鐵空港線 1 站就到天神站。','吃完搭空港線回博多站。']},
   {k:'bag',t:'12:30–14:30',h:'博多站最後採買',p:['在站內和周邊補買伴手禮，14:30 前去拿行李。']},
-  {k:'plane',t:'15:00–15:30',h:'博多站筑紫口 → 福岡機場國際線',p:['拿好行李，在博多站筑紫口搭西鐵「直行 福岡空港國際線」巴士，約 25 分鐘、310 日圓，直接停在國際線 3 樓出境樓層，不用轉車。','備案：地鐵空港線 2 站到福岡空港站（國內線），再轉免費接駁巴士到國際線。'],tip:'辦理 IT721（17:55 起飛）報到與安檢，時間很充裕，可以慢慢逛機場。',l:[['博多站 → 機場路線','hkt2air']]}
+  {k:'plane',t:'15:00–15:30',h:'博多站筑紫口 → 福岡機場國際線',s:'直行巴士約 25 分鐘，310 日圓',p:['拿好行李，在博多站筑紫口搭西鐵「直行 福岡空港國際線」巴士，約 25 分鐘、310 日圓，直接停在國際線 3 樓出境樓層，不用轉車。','備案：地鐵空港線 2 站到福岡空港站（國內線），再轉免費接駁巴士到國際線。'],tip:'辦理 IT721（17:55 起飛）報到與安檢，時間很充裕，可以慢慢逛機場。',l:[['博多站 → 機場路線','hkt2air']]}
  ]}
 ];
 /* 每日場景插畫（底部對齊地面） */
@@ -434,14 +447,16 @@ const links=(l,m,taxi)=>{
  if(!all.length)return '';
  const [main,...rest]=all,chips=`<div class="chips">${rest.map(chip).join('')}</div>`;
  return `<div class="btns"><a class="btn" href="${main[0]}" target="_blank" rel="noopener"${main[2]?` aria-label="地圖｜${main[1]}"`:''}>${main[2]?ico('pin'):''}${main[1]}</a>${taxi?'<button type="button" class="btn pin hc-open">給司機看飯店卡</button>':''}${rest.length>3?`<details><summary>${rest.length} 個地點的地圖</summary>${chips}</details>`:rest.length?chips:''}</div>`};
+/* 有 s（一行重點）的站，手機上先只顯示重點，點開才看完整說明；電腦版一律展開 */
+const more=(gist,html,key)=>gist?`<details class="more" data-key="${key}" open><summary><span>${gist}</span><i>細節</i></summary><div>${html}</div></details>`:html;
+const body=i=>i.p.map(x=>`<p>${x}</p>`).join('')+(i.hours?`<ul class="hours">${i.hours.map(h=>`<li><span>${h[0]}</span><b>${h[1]}</b></li>`).join('')}</ul>`:'');
 const el=document.getElementById('days');
 el.innerHTML=days.map(d=>`<section class="day" id="${d.id}">
  <div class="dhead"><svg class="ground" viewBox="0 0 1200 66" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q300-10 640 14T1200 8V66H0Z"/></svg>
  <div class="wrap"><div class="txt"><div class="num">Day ${d.n}<small>${d.date}</small></div><h2>${d.title.split('・').map((s,i,a)=>`<span>${s}${i<a.length-1?'・':''}</span>`).join('')}</h2><button type="button" class="btn pin hc-open">飯店卡</button></div>
  <svg class="scene" viewBox="0 0 400 220" aria-hidden="true">${SCENE[d.id]}</svg></div></div>
- <div class="wrap body">${d.note?`<p class="note">${d.note}</p>`:''}
- <ol class="tl">${d.items.map(i=>{const l=i.l||[],m=i.m||[];return `<li><div class="time">${i.t}</div><div class="stop">${ico(i.k)}</div><div class="what"><h3>${i.h}</h3>${i.p.map(x=>`<p>${x}</p>`).join('')}
- ${i.hours?`<ul class="hours">${i.hours.map(h=>`<li><span>${h[0]}</span><b>${h[1]}</b></li>`).join('')}</ul>`:''}
+ <div class="wrap body">${d.note?`<div class="note">${more(d.noteS,`<p>${d.note}</p>`,d.id+"-note")}</div>`:''}
+ <ol class="tl">${d.items.map((i,n)=>{const l=i.l||[],m=i.m||[];return `<li><div class="time">${i.t}</div><div class="stop">${ico(i.k)}</div><div class="what"><h3>${i.h}</h3>${more(i.s,body(i),d.id+'-'+n)}
  ${i.tip?`<p class="tip"><b>小提醒</b>　${i.tip}</p>`:''}</div>
  ${links(l,m,i.taxi)}</li>`}).join('')}</ol></div></section>`).join('');
 
@@ -495,7 +510,11 @@ const start=()=>{
  else if(!kept&&linked)top0();
  remember(view,'replaceState');
 };
-const sync=()=>{root.classList.toggle('tabs',small.matches);if(small.matches)view?show(view):start()};
+/* 展開狀態記在這個分頁裡，切去看地圖再回來還在 */
+const folds=[...document.querySelectorAll('.more')];
+let opened=[];try{opened=JSON.parse(sessionStorage.getItem('fuk-open')||'[]')}catch(e){}
+folds.forEach(f=>f.addEventListener('toggle',()=>{if(!small.matches)return;opened=folds.filter(x=>x.open).map(x=>x.dataset.key);try{sessionStorage.setItem('fuk-open',JSON.stringify(opened))}catch(e){}}));
+const sync=()=>{root.classList.toggle('tabs',small.matches);folds.forEach(f=>f.open=!small.matches||opened.includes(f.dataset.key));if(small.matches)view?show(view):start()};
 sync();small.addEventListener('change',sync);
 navLinks.forEach(a=>a.addEventListener('click',e=>{if(!small.matches)return;e.preventDefault();const id=a.hash.slice(1);if(id!==view){show(id);remember(id,'pushState')}top0()}));
 addEventListener('popstate',e=>{if(!small.matches)return;const id=valid(e.state?.view)||valid(location.hash.slice(1));if(id&&id!==view)show(id)});
